@@ -15,15 +15,19 @@ into a prioritized set of work to complete or explicitly defer before
 production. It distinguishes explicit information, ambiguity, and material
 not found; it does not rewrite the script or make creative decisions.
 
-This workflow is film-agnostic: provide the film root and script
-when invoking the agent. It writes that film's deliverable to
+This workflow is film-agnostic: provide the film root when invoking the
+agent. Every agent reads the film root `mocap-writer` keeps (`film.json`,
+`script.fountain`, `bible/scene-index.json`, the bible, annotations) and
+cites scenes by number and bible items by id; accept a sync in the writer
+before running the specialists. It writes that film's deliverable to
 `<film-root>/analysis/pre-production-readiness.md`. Do not add film-specific
 paths, assumptions, or findings to this repository.
 
 For a feature or other large, naturally divided film, the agent first
 creates `<film-root>/analysis/session-plan.md`, tells you which sections
 should be handled in separate sessions, and stops before claiming a complete
-assessment. The plan includes suggested prompts and tracks section coverage.
+assessment. The plan names each section's next session (agent, section,
+files to read; no prompts) and tracks section coverage.
 Run each section in its own session; a final consolidation session combines
 the section findings into the whole-film readiness report. The agent
 cannot launch those sessions for you. Triage and section work do not create a
@@ -162,8 +166,21 @@ claude --agent pre-production-decision-facilitator --add-dir <film-root>
 Then name the film root, plus the readiness report or worklist task ID, in
 the first message.
 
+The agents reach the film's workflow database through an MCP server,
+`workflow`, which runs in Docker. Claude Code takes the film root from an
+environment variable, and asks once to approve the server, on the first run:
+
+```sh
+MOCAP_FILM_ROOT=<film-root> claude --agent <agent> --add-dir <film-root>
+```
+
+The film needs a `workflow` part and a space for each agent in its `film.json`;
+without the part the server refuses to start. Without the variable the server
+just doesn't start, and the rest of the session works.
+
 **VS Code Copilot.** Open this folder as the workspace (the remote one in
 Remote VS Code), start a Copilot Chat and pick the agent from the agent picker.
+The `workflow` server asks for the film root when it starts (`.vscode/mcp.json`).
 
 ## Shared production-house documentation
 
