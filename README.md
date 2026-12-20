@@ -7,6 +7,9 @@ film). Keep shared agent guidance and production-house
 documentation here; keep each film's script, creative decisions, and
 film-specific work in that film's own folder (its film root).
 
+**Status (2026-12-20): parked.** The agents cost more tokens than the
+creator can pay for; the writer is the main line now.
+
 ## First agent
 
 `.claude/agents/script-readiness-analyst.md` analyzes a script and
